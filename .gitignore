@@ -1,0 +1,9 @@
+# AI agency: local project state and reports
+.agency/state.json
+.agency/state.tmp
+.agency/.lock/
+.agency/reports/
+__pycache__/
+.env
+.env.*
+!.env.example
