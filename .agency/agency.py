@@ -69,7 +69,8 @@ def log(state, event):
 
 
 def git(*args):
-    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
+                       encoding="utf-8", errors="replace")
     if r.returncode:
         raise Refused(f"git {args[0]} failed: {r.stderr.strip()}")
     return r.stdout.strip()
@@ -185,7 +186,7 @@ def cmd_init(a):
 
 def cmd_approve(a):
     if not sys.stdin.isatty():
-        raise Refused("approvals are typed by a person in their own terminal")
+        raise Refused("approvals are typed by a person in their own terminal (on Windows use PowerShell, not Git Bash)")
     state = load()
     if a.gate == "release":
         problem = candidate_problem(state)
@@ -308,7 +309,7 @@ def cmd_verdict(a):
 
 def cmd_unblock(a):
     if not sys.stdin.isatty():
-        raise Refused("unblocking is done by a person in their own terminal")
+        raise Refused("unblocking is done by a person in their own terminal (on Windows use PowerShell, not Git Bash)")
     with locked():
         state = load()
         task = get_task(state, a.id)
@@ -349,6 +350,8 @@ def cmd_status(a):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # Windows defaults to a legacy code page
+        stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(description="AI agency project state")
     s = p.add_subparsers(dest="cmd", required=True)
 

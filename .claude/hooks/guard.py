@@ -107,7 +107,7 @@ def check_command(agent, command):
 
 
 def main():
-    event = json.load(sys.stdin)
+    event = json.loads(sys.stdin.buffer.read().decode("utf-8"))
     tool, data = event.get("tool_name", ""), event.get("tool_input", {})
     agent = event.get("agent_type", "")
     try:
@@ -122,6 +122,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     try:
         main()
     except Exception as e:  # a broken guard must not become an open gate

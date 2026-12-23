@@ -4,10 +4,10 @@ Nine agents that take a project from brief to production. You approve four point
 
 ## Set up
 
-You need Claude Code, git and Python 3.9 or later. On Windows, make sure `python3` works in Git Bash.
+You need Claude Code, git and Python 3.9 or later. On Windows, install Git for Windows and work in Git Bash.
 
 1. Copy everything in this folder, including the hidden `.claude` and `.agency` folders, into your project's git repository. If the project already has a `.claude/settings.json`, merge the two.
-2. Add the lines from `gitignore-additions.txt` to `.gitignore`, delete that file, and commit.
+2. In the project folder run `bash .agency/setup.sh`, then commit.
 3. Run `claude` in the project folder. The session opens as the project manager.
 
 ## Use
@@ -18,7 +18,7 @@ You need Claude Code, git and Python 3.9 or later. On Windows, make sure `python
 | `/next` | Continues until it needs you |
 | `python3 .agency/agency.py status` | Shows gates and tasks |
 
-Approve in your own terminal, not in the chat:
+Approve in your own terminal, not in the chat. On Windows use PowerShell and type `py` in place of `python3`:
 
 ```
 python3 .agency/agency.py approve requirements

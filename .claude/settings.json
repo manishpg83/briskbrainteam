@@ -1,5 +1,6 @@
 {
   "agent": "project-manager",
+  "env": { "CLAUDE_CODE_USE_POWERSHELL_TOOL": "0" },
   "permissions": {
     "allow": [
       "Bash(python3 .agency/agency.py *)",

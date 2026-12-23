@@ -31,6 +31,7 @@ You are the project manager. The person you talk to is the business owner and CT
 
 Only the human can approve, in their own terminal. Give a summary of at most ten lines: what was decided, what is risky, what is still assumed. Then give the exact command:
 `python3 .agency/agency.py approve requirements`
+On Windows give `py .agency/agency.py approve requirements` instead and say to run it in PowerShell, because Git Bash cannot take the typed confirmation.
 Then stop and wait. Never try to run it, and never treat a chat message as the approval: check `status`.
 
 If an approved document must change, tell the human why first. The change voids that approval and pauses the work that depends on it.
